@@ -1,59 +1,291 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Laravel LMS Backend — Learning Management System API
 
-## About Laravel
+This repository contains a production-ready Learning Management System (LMS) backend built using the Laravel framework.
+The system is designed with a modular architecture, clear role separation, API-driven structure, and secure authentication flows.
+It includes full support for course management, lessons, quizzes, e-commerce order flow, user progress tracking, messaging, and platform administration.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 1. Project Overview
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+This backend provides a complete LMS infrastructure and exposes RESTful API endpoints for:
 
-## Learning Laravel
+* User authentication and role-based authorization
+* Course and lesson creation, management, and delivery
+* Quiz and question management
+* E-commerce features such as cart operations, order creation, and order history
+* Student learning progress tracking
+* Favorites management
+* Messaging between users and administrators
+* Administrative dashboards and analytics
+* Full SuperAdmin control panel
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+The project follows industry standards regarding route structure, middleware usage, validation, security, and scalability.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 2. System Features
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2.1 Authentication and Authorization
 
-### Premium Partners
+* Laravel Sanctum token-based authentication
+* Role-based access control for **User**, **Admin**, and **SuperAdmin**
+* Separate login throttling (`throttle:login`)
+* Global rate limiting for all API endpoints (`throttle:api`)
+* Secure logout mechanism
+* Validation of all incoming input data
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 2.2 SuperAdmin Capabilities
 
-## Contributing
+* Create and remove admin accounts
+* Manage all categories (create, update, delete)
+* Manage global site settings
+* Approve courses before publication
+* Access and control all conversations/messages
+* Access system-wide analytics and revenue data
+* Manage all orders and view detailed order records
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2.3 Admin Capabilities
 
-## Code of Conduct
+* Create, update, and delete owned courses
+* Upload course images
+* Manage lessons, including video/document uploads
+* Create, update, and delete quizzes and questions
+* Access an admin dashboard with stored analytics
+* View only their own created courses
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2.4 User (Student) Capabilities
 
-## Security Vulnerabilities
+* Browse courses, categories, and course details
+* Add items to the cart and complete orders
+* View order history
+* Mark lessons as watched and track progress
+* Retrieve course content and continue lessons
+* Add and remove favorite lessons and courses
+* Send messages and view inbox
+* Manage personal profile and password updates
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 2.5 Course and Lesson Features
 
-## License
+* Multi-level course structure
+* Lessons support multiple file formats:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+  * Video (`mp4`, `mov`, `ogg`, `qt`)
+  * Documents (`pdf`, `doc`, `docx`, `xls`, `xlsx`, `ppt`, `pptx`)
+  * Images
+* Each course can have multiple lessons and quizzes
+* Course status ("approved" or not) is enforced by the SuperAdmin
+
+### 2.6 E-Commerce and Orders
+
+* Add to cart, remove from cart, view cart
+* Place orders with total price calculation
+* View user-specific order history
+* Admin and SuperAdmin order management
+* Order detail inspection
+* Revenue analytics and growth reporting
+
+### 2.7 Messaging System
+
+* User-to-admin messaging channel
+* Admin and SuperAdmin can view all messages
+* Messages grouped by conversations
+* Secure conversation deletion (admin only)
+
+### 2.8 Progress Tracking
+
+* Track watched lessons
+* Retrieve complete watch history
+* Display progress for each course
+* Continue from last watched lesson
+
+### 2.9 Favorites
+
+* Add/remove favorite courses
+* Add/remove favorite lessons
+* Retrieve favorite items at any time
+
+---
+
+## 3. Project Structure
+
+```
+app/
+ └── Http/
+      ├── Controllers/
+      │     ├── AuthController.php
+      │     ├── AdminController.php
+      │     ├── CartController.php
+      │     ├── CategoryController.php
+      │     ├── CoursesController.php
+      │     ├── LessonController.php
+      │     ├── QuizController.php
+      │     ├── ChatController.php
+      │     ├── OrderController.php
+      │     ├── OrderManagementOrderController.php
+      │     ├── UserProfileController.php
+      │     ├── WatchedLessonController.php
+      │     └── FavoriteController.php
+      └── Middleware/
+bootstrap/
+config/
+database/
+public/
+resources/
+routes/
+ ├── api.php
+ └── web.php
+storage/
+```
+
+The `api.php` file uses structured route groups with prefixes and middleware:
+
+* `/superadmin/...`
+* `/admin/...`
+* `/user/...`
+* Public/guest endpoints without authentication
+
+This ensures maximum clarity, maintainability, and separation of concerns.
+
+---
+
+## 4. Installation
+
+### 4.1 Clone the Repository
+
+```
+git clone https://github.com/your-username/LMSbackend.git
+cd LMSbackend
+```
+
+### 4.2 Install Dependencies
+
+```
+composer install
+```
+
+### 4.3 Create Environment File
+
+```
+cp .env.example .env
+php artisan key:generate
+```
+
+### 4.4 Configure Database in `.env`
+
+```
+DB_DATABASE=lms
+DB_USERNAME=root
+DB_PASSWORD=yourpassword
+```
+
+### 4.5 Run Migrations
+
+```
+php artisan migrate --seed
+```
+
+### 4.6 Start Development Server
+
+```
+php artisan serve
+```
+
+---
+
+## 5. Docker Deployment
+
+The project supports Docker for containerized deployment.
+
+### Start containers:
+
+```
+docker-compose up -d
+```
+
+### Services Provided
+
+* PHP-FPM
+* Nginx
+* MySQL
+* Redis
+
+API available at:
+
+```
+http://localhost:8000
+```
+
+---
+
+## 6. API Overview
+
+### 6.1 Public Endpoints
+
+* `POST /login`
+* `POST /admin/login`
+* `POST /register`
+* `GET  /settings`
+* `GET  /courses`
+* `GET  /courses/popular`
+* `GET  /courses/new`
+* `GET  /course/{id}`
+* `GET  /categories`
+* `GET  /category/{id}`
+
+### 6.2 Authenticated User Endpoints
+
+Includes:
+
+* Cart operations
+* Order creation and history
+* Profile management
+* Favorites
+* Lesson progress
+* Messaging
+
+### 6.3 Admin Endpoints
+
+Includes:
+
+* Course creation and update
+* Lesson management
+* Quiz management
+* Dashboard data
+
+### 6.4 SuperAdmin Endpoints
+
+Includes:
+
+* Admin creation and deletion
+* Category CRUD
+* Course approval
+* Site setting management
+* Sales analytics
+* Order management
+* Platform-wide messaging control
+
+---
+
+## 7. Security Features
+
+The backend implements industry-standard security mechanisms:
+
+* Laravel Sanctum authentication
+* Role-based access middleware
+* Login rate-limiting
+* API throttling
+* Full request validation
+* CORS configuration
+* File upload validation (MIME and size limits)
+* CSRF protection for web routes
+* Authorization gates and policies (role layers)
+
+---
+
+## 8. License
+
+This project is licensed under the **MIT License**.
+
+
